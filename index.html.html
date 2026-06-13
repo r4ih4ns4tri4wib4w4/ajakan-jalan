@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajak Doi Jalan 💕</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#FAF9F6; font-family:'Inter',sans-serif; color:#292524; min-height:100vh; overflow-x:hidden; }
+  .font-serif { font-family:'Cormorant Garamond',serif; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fade { from{opacity:0} to{opacity:1} }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.15)} 30%{transform:scale(1)} 45%{transform:scale(1.1)} 60%{transform:scale(1)} }
+  @keyframes glow { 0%,100%{box-shadow:0 0 5px rgba(225,29,72,0.3)} 50%{box-shadow:0 0 25px rgba(225,29,72,0.6),0 0 50px rgba(225,29,72,0.3)} }
+  @keyframes confettiFall { 0%{transform:translateY(-100vh) rotate(0);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+  @keyframes heartUp { 0%{opacity:1;transform:translateY(0) scale(1)} 100%{opacity:0;transform:translateY(-120px) scale(0.5)} }
+  @keyframes floatHeart { 0%{transform:translateY(0) rotate(0) scale(1);opacity:0.15} 50%{opacity:0.25} 100%{transform:translateY(-110vh) rotate(45deg) scale(0.5);opacity:0} }
+  @keyframes sparkle { 0%,100%{opacity:0;transform:scale(0) rotate(0)} 50%{opacity:1;transform:scale(1) rotate(180deg)} }
+  @keyframes bounceIn { 0%{opacity:0;transform:scale(0.5)} 50%{transform:scale(1.1)} 100%{opacity:1;transform:scale(1)} }
+  @keyframes slideDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+  .anim-fadeUp { animation:fadeUp 0.8s ease-out forwards; opacity:0; }
+  .anim-float { animation:float 3s ease-in-out infinite; }
+  .anim-heartbeat { animation:heartbeat 1.5s ease-in-out infinite; }
+  .anim-glow { animation:glow 2s ease-in-out infinite; }
+
+  .delay-1{animation-delay:0.1s} .delay-2{animation-delay:0.2s} .delay-3{animation-delay:0.3s} .delay-4{animation-delay:0.4s} .delay-5{animation-delay:0.5s} .delay-6{animation-delay:0.6s}
+
+  .bg-pattern {
+    background-image: radial-gradient(circle at 20% 50%,rgba(254,205,211,0.3) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(251,113,133,0.15) 0%,transparent 40%),radial-gradient(circle at 60% 80%,rgba(254,205,211,0.2) 0%,transparent 45%);
+  }
+
+  .photo-frame { box-shadow:0 10px 40px rgba(225,29,72,0.2),0 0 0 4px #fff,0 0 0 6px #fecdd3; border-radius:9999px; overflow:hidden; }
+
+  .btn-mau {
+    background:linear-gradient(135deg,#e11d48,#f43f5e,#fb7185);
+    color:#fff; font-weight:500; font-size:14px; text-transform:uppercase;
+    letter-spacing:0.1em; padding:16px 40px; border-radius:9999px; border:none; cursor:pointer;
+    transition:all 0.3s;
+  }
+  .btn-mau:hover { transform:scale(1.08); box-shadow:0 8px 30px rgba(225,29,72,0.5); }
+  .btn-mau:disabled { opacity:0.5; cursor:not-allowed; transform:none; box-shadow:none; }
+
+  .btn-tidak {
+    background:#e7e5e4; color:#57534e; font-weight:500; font-size:14px; text-transform:uppercase;
+    letter-spacing:0.1em; padding:16px 40px; border-radius:9999px; border:none; cursor:pointer;
+    transition:all 0.15s;
+  }
+
+  .section { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 16px; position:relative; }
+  .section.hidden { display:none; }
+
+  .date-cell {
+    border-radius:12px; padding:10px 0; text-align:center; cursor:pointer;
+    background:#fff; border:1px solid #f5f5f4; transition:all 0.3s; user-select:none;
+  }
+  .date-cell:hover { transform:translateY(-3px); box-shadow:0 6px 20px rgba(225,29,72,0.15); border-color:#fecdd3; }
+  .date-cell.past { color:#d6d3d1; cursor:not-allowed; text-decoration:line-through; border-color:transparent; background:transparent; }
+  .date-cell.past:hover { transform:none; box-shadow:none; }
+  .date-cell.today { background:#fff1f2; border:2px solid #fda4af; color:#e11d48; font-weight:600; }
+  .date-cell.selected { background:linear-gradient(135deg,#e11d48,#f43f5e); color:#fff; transform:translateY(-3px); box-shadow:0 6px 20px rgba(225,29,72,0.4); border-color:transparent; }
+
+  .confetti { position:fixed; top:-10px; z-index:9999; pointer-events:none; animation:confettiFall linear forwards; }
+  .heart-pop { position:fixed; pointer-events:none; font-size:20px; z-index:9999; animation:heartUp 1.5s ease-out forwards; }
+  .toast-msg { animation:slideDown 0.4s ease-out forwards; }
+
+  .wa-btn { background:#25D366; color:#fff; font-weight:500; font-size:14px; text-transform:uppercase; letter-spacing:0.1em; padding:16px 32px; border-radius:9999px; border:none; cursor:pointer; transition:all 0.3s; display:inline-flex; align-items:center; gap:8px; }
+  .wa-btn:hover { background:#1ebe5d; transform:scale(1.05); box-shadow:0 8px 25px rgba(37,211,102,0.4); }
+
+  .floating-bg { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+  .floating-bg span { position:absolute; bottom:-50px; opacity:0.15; animation:floatHeart linear infinite; }
+
+  .love-box { background:linear-gradient(135deg,#fff1f2,#ffe4e6,#fecdd3); border-radius:24px; padding:40px; position:relative; overflow:hidden; }
+
+  .sparkle { position:absolute; pointer-events:none; animation:sparkle 1.5s ease-in-out infinite; }
+
+  .check-item { display:flex; align-items:center; gap:8px; font-size:14px; }
+  .check-item.done { color:#16a34a; }
+  .check-item.pending { color:#a8a29e; }
+
+  ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:#FAF9F6} ::-webkit-scrollbar-thumb{background:#fecdd3;border-radius:3px}
+</style>
+</head>
+<body class="bg-pattern">
+
+<!-- Floating Hearts BG -->
+<div class="floating-bg" id="bgHearts"></div>
+
+<!-- Progress Bar -->
+<div id="progress" style="display:none; position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(255,255,255,0.8); backdrop-filter:blur(8px); border-bottom:1px solid #ffe4e6; padding:12px 16px;">
+  <div style="max-width:400px; margin:0 auto; display:flex; align-items:center; justify-content:center; gap:12px;">
+    <div id="s1" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;">1</div>
+    <div style="width:32px;height:2px;background:#fecdd3;border-radius:2px;"></div>
+    <div id="s2" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#e7e5e4;color:#a8a29e;">2</div>
+    <div style="width:32px;height:2px;background:#fecdd3;border-radius:2px;"></div>
+    <div id="s3" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#e7e5e4;color:#a8a29e;">3</div>
+  </div>
+</div>
+
+<!-- ========== SECTION 1: INVITATION ========== -->
+<div id="sec1" class="section">
+  <div style="max-width:500px; width:100%; text-align:center;">
+
+    <!-- Photo -->
+    <div class="anim-fadeUp" style="margin-bottom:32px; display:flex; justify-content:center;">
+      <div style="position:relative;">
+        <div class="photo-frame anim-float" style="width:128px;height:128px;">
+          <img src="https://z-cdn-media.chatglm.cn/files/767ff0ca-33ee-4047-ae91-a6c65de10b93.jpeg?auth_key=1881359795-59bdeef5b2b640debb383451e2d36b71-0-7f791fef6779c7f9e11a22c7309959c0" alt="Kita" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <span class="sparkle" style="color:#fb7185;font-size:14px;top:0;right:0;">✦</span>
+        <span class="sparkle" style="color:#fda4af;font-size:10px;bottom:8px;left:0;animation-delay:0.5s;">✦</span>
+      </div>
+    </div>
+
+    <p class="anim-fadeUp delay-2" style="color:#f43f5e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.3em;margin-bottom:12px;">Special Invitation</p>
+
+    <h1 class="font-serif anim-fadeUp delay-3" style="font-size:48px;letter-spacing:-0.025em;color:#1c1917;margin-bottom:16px;">Kamu Mau Nggak</h1>
+    <h2 class="font-serif anim-fadeUp delay-4" style="font-size:36px;font-style:italic;color:#e11d48;margin-bottom:24px;">Jalan Sama Aku? 💕</h2>
+
+    <p class="anim-fadeUp delay-5" style="color:#78716c;font-weight:300;font-size:18px;margin-bottom:40px;">Aku kangen banget sama kamu… 💕</p>
+
+    <div class="anim-fadeUp delay-6" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;">
+      <button class="btn-mau anim-glow" id="btnMau" onclick="klikMau()">♥ Mau!</button>
+      <button class="btn-tidak" id="btnTidak" onclick="klikTidak()" onmouseover="klikTidak()">Tidak Mau</button>
+    </div>
+
+    <p id="tidakMsg" style="color:#fb7185;font-size:12px;font-style:italic;margin-top:24px;opacity:0;transition:opacity 0.5s;"></p>
+  </div>
+</div>
+
+<!-- ========== SECTION 2: DATE PICKER ========== -->
+<div id="sec2" class="section hidden">
+  <div style="max-width:420px; width:100%; text-align:center;">
+
+    <div style="display:flex;justify-content:center;margin-bottom:24px;">
+      <div class="photo-frame" style="width:80px;height:80px;">
+        <img src="https://z-cdn-media.chatglm.cn/files/767ff0ca-33ee-4047-ae91-a6c65de10b93.jpeg?auth_key=1881359795-59bdeef5b2b640debb383451e2d36b71-0-7f791fef6779c7f9e11a22c7309959c0" alt="Kita" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+
+    <p style="color:#f43f5e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.3em;margin-bottom:12px;">Yay! 🎉</p>
+    <h2 class="font-serif" style="font-size:36px;color:#1c1917;margin-bottom:8px;">Kapan Kita Jalan?</h2>
+    <p style="color:#78716c;font-weight:300;font-size:14px;margin-bottom:32px;">Pilih tanggal yang kamu mau sayang…</p>
+
+    <!-- Month -->
+    <div style="margin-bottom:24px;">
+      <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#a8a29e;display:block;margin-bottom:12px;">Bulan</label>
+      <select id="bulan" onchange="gantiBulan()" style="width:100%;appearance:none;background:#fff;border:1px solid #fecdd3;border-radius:12px;padding:14px 20px;font-family:'Cormorant Garamond',serif;font-size:18px;color:#292524;text-align:center;outline:none;cursor:pointer;"></select>
+      <div id="bulanOk" style="margin-top:8px;display:none;">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;color:#16a34a;font-size:12px;font-weight:500;padding:4px 12px;border-radius:9999px;">
+          <iconify-icon icon="lucide:check-circle" width="12"></iconify-icon> Bulan sudah dipilih
+        </span>
+      </div>
+    </div>
+
+    <!-- Date Grid -->
+    <div style="margin-bottom:24px;">
+      <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#a8a29e;display:block;margin-bottom:12px;">Pilih Tanggal</label>
+      <div id="grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;"></div>
+    </div>
+
+    <!-- Selected Date -->
+    <div id="dateInfo" style="margin-bottom:24px;display:none;">
+      <div style="background:#fff;border-radius:16px;padding:20px;border:1px solid #ffe4e6;position:relative;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);">
+          <span id="dateBadge" style="display:inline-flex;align-items:center;gap:4px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:9999px;box-shadow:0 4px 12px rgba(22,163,74,0.3);animation:bounceIn 0.5s ease-out forwards;">
+            <iconify-icon icon="lucide:check" width="12"></iconify-icon> Tanggal Dipilih!
+          </span>
+        </div>
+        <p style="font-size:11px;color:#fda4af;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;margin-bottom:4px;">Kita jalan di</p>
+        <p id="dateText" class="font-serif" style="font-size:24px;color:#1c1917;"></p>
+        <p id="dayText" style="color:#e11d48;font-weight:300;font-size:14px;margin-top:4px;"></p>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div style="background:#fafaf9;border-radius:12px;padding:16px;border:1px solid #f5f5f4;margin-bottom:24px;">
+      <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#a8a29e;margin-bottom:12px;">Checklist</p>
+      <div id="chkBulan" class="check-item pending">
+        <iconify-icon icon="lucide:circle" width="16" style="color:#d6d3d1;"></iconify-icon>
+        <span>Pilih bulan</span>
+      </div>
+      <div id="chkTanggal" class="check-item pending" style="margin-top:8px;">
+        <iconify-icon icon="lucide:circle" width="16" style="color:#d6d3d1;"></iconify-icon>
+        <span>Pilih tanggal</span>
+      </div>
+    </div>
+
+    <button class="btn-mau" id="btnConfirm" onclick="konfirmasi()" disabled>♥ Lanjut Sayang!</button>
+  </div>
+</div>
+
+<!-- ========== SECTION 3: LOVE MESSAGE ========== -->
+<div id="sec3" class="section hidden">
+  <div style="max-width:500px; width:100%; text-align:center;">
+
+    <div style="display:flex;justify-content:center;margin-bottom:32px;">
+      <div class="photo-frame anim-heartbeat" style="width:128px;height:128px;">
+        <img src="https://z-cdn-media.chatglm.cn/files/767ff0ca-33ee-4047-ae91-a6c65de10b93.jpeg?auth_key=1881359795-59bdeef5b2b640debb383451e2d36b71-0-7f791fef6779c7f9e11a22c7309959c0" alt="Kita" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+
+    <div style="display:inline-block;background:rgba(255,255,255,0.8);backdrop-filter:blur(8px);border-radius:9999px;padding:8px 20px;border:1px solid #ffe4e6;margin-bottom:24px;">
+      <p style="color:#e11d48;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;display:flex;align-items:center;gap:4px;">
+        <iconify-icon icon="lucide:calendar-heart" width="14"></iconify-icon>
+        <span id="dateFinal"></span>
+      </p>
+    </div>
+
+    <div class="love-box" style="margin-bottom:32px;">
+      <span style="position:absolute;top:16px;left:16px;color:#fecdd3;font-size:24px;opacity:0.5;">♥</span>
+      <span style="position:absolute;top:32px;right:24px;color:#fecdd3;font-size:18px;opacity:0.4;">♥</span>
+      <span style="position:absolute;bottom:24px;left:32px;color:#fecdd3;font-size:20px;opacity:0.3;">♥</span>
+      <span style="position:absolute;bottom:16px;right:16px;color:#fecdd3;font-size:24px;opacity:0.5;">♥</span>
+
+      <h1 class="font-serif" style="font-size:48px;color:#be123c;margin-bottom:16px;">I Love You 💕</h1>
+      <p class="font-serif" style="font-size:28px;font-style:italic;color:#e11d48;">Sayangku</p>
+      <p class="font-serif" style="font-size:28px;font-style:italic;color:#e11d48;">Cintaku</p>
+      <p class="font-serif" style="font-size:28px;font-style:italic;color:#e11d48;">Duniaku</p>
+      <p class="font-serif" style="font-size:28px;font-style:italic;color:#e11d48;margin-bottom:24px;">Semestaku 🌍❤️</p>
+      <div style="width:64px;height:1px;background:#fda4af;margin:0 auto 16px;"></div>
+      <p style="color:#78716c;font-weight:300;font-size:14px;line-height:1.6;">Terima kasih sudah mau jalan sama aku. Aku berjanji bakal bikin hari kita spesial, penuh tawa dan cinta. Kamu adalah segalanya bagiku 💗</p>
+    </div>
+
+    <div class="anim-float" style="margin-bottom:32px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:9999px;padding:12px 24px;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:1px solid #ffe4e6;">
+        <span class="anim-heartbeat" style="font-size:24px;">❤️</span>
+        <span class="font-serif" style="font-size:18px;color:#292524;" id="countdown">...</span>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div style="background:#fff;border-radius:16px;padding:24px;border:1px solid #dcfce7;">
+      <p style="color:#78716c;font-size:14px;font-weight:300;margin-bottom:4px;">Biar aku tau kamu udah setuju 👇</p>
+      <p class="font-serif" style="font-size:20px;color:#1c1917;margin-bottom:16px;">Kirim Konfirmasi ke Aku!</p>
+      <button class="wa-btn" onclick="kirimWA()">
+        <iconify-icon icon="lucide:message-circle" width="18"></iconify-icon>
+        Kirim via WhatsApp
+      </button>
+      <div id="waDone" style="margin-top:16px;display:none;">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;color:#16a34a;font-size:12px;font-weight:500;padding:8px 16px;border-radius:9999px;">
+          <iconify-icon icon="lucide:check-circle" width="14"></iconify-icon> Konfirmasi sudah dikirim! 💕
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toasts" style="position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;"></div>
+
+<script>
+// ===== NOMOR WA KAMU =====
+const WA = '6281227274819';
+// =========================
+
+const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+let pilihTgl = null;
+let bulanOK = false;
+let tidakN = 0;
+
+// Floating hearts bg
+(function(){
+  var c = document.getElementById('bgHearts');
+  var h = ['♥','♡','❤','💕','💗'];
+  for(var i=0;i<12;i++){
+    var s = document.createElement('span');
+    s.textContent = h[Math.floor(Math.random()*h.length)];
+    s.style.left = Math.random()*100+'%';
+    s.style.fontSize = (Math.random()*16+10)+'px';
+    s.style.animationDuration = (Math.random()*10+10)+'s';
+    s.style.animationDelay = (Math.random()*10)+'s';
+    c.appendChild(s);
+  }
+})();
+
+// Toast
+function toast(msg, color){
+  var c = document.getElementById('toasts');
+  var t = document.createElement('div');
+  t.className = 'toast-msg';
+  t.style.cssText = 'padding:12px 24px;border-radius:9999px;box-shadow:0 4px 20px rgba(0,0,0,0.15);font-size:14px;font-weight:500;pointer-events:auto;color:#fff;background:'+(color||'#16a34a')+';';
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(function(){
+    t.style.opacity='0'; t.style.transition='opacity 0.3s';
+    setTimeout(function(){ t.remove(); },300);
+  },3000);
+}
+
+// Confetti
+function confetti(){
+  var cl = ['#e11d48','#f43f5e','#fb7185','#fda4af','#fecdd3','#c084fc','#fbbf24'];
+  var sh = ['■','●','▲','♥','★'];
+  for(var i=0;i<50;i++){
+    var d = document.createElement('div');
+    d.className='confetti';
+    d.textContent=sh[Math.floor(Math.random()*sh.length)];
+    d.style.left=Math.random()*100+'vw';
+    d.style.color=cl[Math.floor(Math.random()*cl.length)];
+    d.style.fontSize=(Math.random()*12+8)+'px';
+    d.style.animationDuration=(Math.random()*2+2)+'s';
+    d.style.animationDelay=(Math.random()*0.5)+'s';
+    document.body.appendChild(d);
+    setTimeout(function(e){ e.remove(); },4500, d);
+  }
+}
+
+// Heart burst
+function heartBurst(x,y){
+  var h=['💕','❤️','💗','♥','🥰'];
+  for(var i=0;i<5;i++){
+    var d=document.createElement('div');
+    d.className='heart-pop';
+    d.textContent=h[i];
+    d.style.left=(x+(Math.random()-0.5)*60)+'px';
+    d.style.top=y+'px';
+    document.body.appendChild(d);
+    setTimeout(function(e){ e.remove(); },1500,d);
+  }
+}
+
+// Step progress
+function setStep(n){
+  document.getElementById('progress').style.display='block';
+  for(var i=1;i<=3;i++){
+    var el=document.getElementById('s'+i);
+    if(i<n){ el.style.background='#16a34a'; el.innerHTML='<iconify-icon icon="lucide:check" width="14"></iconify-icon>'; }
+    else if(i===n){ el.style.background='linear-gradient(135deg,#e11d48,#f43f5e)'; el.textContent=i; }
+    else { el.style.background='#e7e5e4'; el.textContent=i; }
+  }
+}
+
+// Section switch
+function showSection(id){
+  ['sec1','sec2','sec3'].forEach(function(s){
+    var el=document.getElementById(s);
+    if(s===id){ el.classList.remove('hidden'); el.style.opacity='0'; requestAnimationFrame(function(){ el.style.transition='opacity 0.5s'; el.style.opacity='1'; }); }
+    else { el.classList.add('hidden'); }
+  });
+}
+
+// ===== TOMBOL TIDAK MAU =====
+var pantang = [
+  "Eits, nggak bisa lari! 😜","Coba lagi deh… 💨","Tombolnya kabur nih! 🏃‍♂️",
+  "Kamu yakin nggak mau? 🥺","Aku tetap nungguin lho… 💕","Tombolnya capek kabur! 😂",
+  "Nggak ada tombol Tidak Mau! 😤","Cuma ada Mau! ♥","Seriusan nih? 🥹",
+  "Aku nggak nerima jawaban nggak! 😤💕"
+];
+
+function klikTidak(){
+  var b=document.getElementById('btnTidak');
+  var w=b.offsetWidth, h=b.offsetHeight;
+  var nx=Math.random()*(window.innerWidth-w-40)+20;
+  var ny=Math.random()*(window.innerHeight-h-40)+20;
+  b.style.position='fixed'; b.style.left=nx+'px'; b.style.top=ny+'px'; b.style.zIndex='100';
+  tidakN++;
+  b.style.transform='scale('+Math.max(0.6,1-tidakN*0.05)+')';
+  document.getElementById('tidakMsg').textContent=pantang[Math.min(tidakN-1,pantang.length-1)];
+  document.getElementById('tidakMsg').style.opacity='1';
+  heartBurst(nx+w/2,ny);
+  if(tidakN>=5){ var m=document.getElementById('btnMau'); m.textContent='♥ Mau Dong! ♥'; m.style.transform='scale(1.15)'; }
+  if(tidakN>=10){ var m2=document.getElementById('btnMau'); m2.textContent='♥ MAU BANGET! ♥'; m2.style.transform='scale(1.25)'; }
+}
+
+// ===== TOMBOL MAU =====
+function klikMau(){
+  confetti(); toast('Yay! Kamu mau! 🎉💕','#e11d48'); setStep(2);
+  setTimeout(function(){ showSection('sec2'); initBulan(); },1000);
+}
+
+// ===== BULAN =====
+function initBulan(){
+  var sel=document.getElementById('bulan'); sel.innerHTML='';
+  var now=new Date();
+  for(var i=0;i<6;i++){
+    var d=new Date(now.getFullYear(),now.getMonth()+i,1);
+    var o=document.createElement('option');
+    o.value=d.getFullYear()+'-'+d.getMonth();
+    o.textContent=BULAN[d.getMonth()]+' '+d.getFullYear();
+    sel.appendChild(o);
+  }
+  buatGrid();
+}
+
+function gantiBulan(){
+  bulanOK=true; buatGrid();
+  document.getElementById('bulanOk').style.display='block';
+  var v=document.getElementById('bulan').value.split('-');
+  toast('Bulan '+BULAN[parseInt(v[1])]+' dipilih! 📅','#16a34a');
+  updateCheck();
+}
+
+function buatGrid(){
+  var v=document.getElementById('bulan').value.split('-');
+  var yr=parseInt(v[0]), mo=parseInt(v[1]);
+  var g=document.getElementById('grid'); g.innerHTML='';
+  var dim=new Date(yr,mo+1,0).getDate();
+  var fd=new Date(yr,mo,1).getDay();
+  var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var lbl=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  lbl.forEach(function(l){
+    var d=document.createElement('div');
+    d.style.cssText='font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#a8a29e;padding:8px 0;text-align:center;';
+    d.textContent=l; g.appendChild(d);
+  });
+  for(var i=0;i<fd;i++){ var e=document.createElement('div'); e.style.padding='10px 0'; g.appendChild(e); }
+  for(var d=1;d<=dim;d++){
+    var dt=new Date(yr,mo,d); var past=dt<today; var isToday=dt.getTime()===today.getTime();
+    var el=document.createElement('div');
+    el.className='date-cell'+(past?' past':'')+(isToday?' today':'');
+    el.innerHTML='<span style="font-size:14px;font-weight:500;">'+d+'</span>';
+    if(!past){ (function(dd,elem){ elem.onclick=function(){ pilihTanggal(yr,mo,dd,elem); }; })(d,el); }
+    g.appendChild(el);
+  }
+  pilihTgl=null;
+  document.getElementById('dateInfo').style.display='none';
+  updateBtn();
+}
+
+function pilihTanggal(yr,mo,day,el){
+  document.querySelectorAll('.date-cell.selected').forEach(function(e){ e.classList.remove('selected'); });
+  el.classList.add('selected');
+  pilihTgl=new Date(yr,mo,day);
+  var dn=HARI[pilihTgl.getDay()];
+  var ds=day+' '+BULAN[mo]+' '+yr;
+  document.getElementById('dateInfo').style.display='block';
+  document.getElementById('dateText').textContent=ds;
+  document.getElementById('dayText').textContent=dn;
+  updateCheck(); updateBtn();
+  toast('Tanggal '+day+' '+BULAN[mo]+' - '+dn+' dipilih! 💕','#e11d48');
+}
+
+function updateCheck(){
+  var cb=document.getElementById('chkBulan');
+  var ct=document.getElementById('chkTanggal');
+  if(bulanOK){ cb.className='check-item done'; cb.innerHTML='<iconify-icon icon="lucide:check-circle" width="16" style="color:#16a34a;"></iconify-icon><span>Bulan sudah dipilih ✓</span>'; }
+  if(pilihTgl){ ct.className='check-item done'; ct.innerHTML='<iconify-icon icon="lucide:check-circle" width="16" style="color:#16a34a;"></iconify-icon><span>Tanggal sudah dipilih ✓</span>'; }
+  else { ct.className='check-item pending'; ct.innerHTML='<iconify-icon icon="lucide:circle" width="16" style="color:#d6d3d1;"></iconify-icon><span>Pilih tanggal</span>'; }
+}
+
+function updateBtn(){
+  var b=document.getElementById('btnConfirm');
+  if(pilihTgl&&bulanOK){ b.disabled=false; }
+  else { b.disabled=true; }
+}
+
+// ===== KONFIRMASI =====
+function konfirmasi(){
+  if(!pilihTgl) return;
+  confetti(); setStep(3);
+  var dn=HARI[pilihTgl.getDay()];
+  toast('Jadwal dikunci: '+dn+', '+pilihTgl.getDate()+' '+BULAN[pilihTgl.getMonth()]+' 🔒💕','#16a34a');
+  setTimeout(function(){
+    showSection('sec3');
+    var fs=dn+', '+pilihTgl.getDate()+' '+BULAN[pilihTgl.getMonth()]+' '+pilihTgl.getFullYear();
+    document.getElementById('dateFinal').textContent=fs;
+    hitungMundur(); setInterval(hitungMundur,60000);
+  },800);
+}
+
+function hitungMundur(){
+  if(!pilihTgl) return;
+  var now=new Date(); var diff=pilihTgl-now;
+  if(diff<=0){ document.getElementById('countdown').textContent='Hari ini hari kita jalan! 🎉❤️'; return; }
+  var days=Math.ceil(diff/(1000*60*60*24));
+  document.getElementById('countdown').textContent=days===1?'Besok kita jalan! 💕':days+' hari lagi! 💕';
+}
+
+// ===== WHATSAPP =====
+function kirimWA(){
+  if(!pilihTgl) return;
+  var dn=HARI[pilihTgl.getDay()];
+  var fs=dn+', '+pilihTgl.getDate()+' '+BULAN[pilihTgl.getMonth()]+' '+pilihTgl.getFullYear();
+  var msg='Hai sayang! 💕\n\nAku udah pilih tanggal nih!\n📅 Kita jalan di: '+fs+'\n\nAku udah nggak sabar! 🥰❤️';
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+  document.getElementById('waDone').style.display='block';
+  confetti(); toast('Konfirmasi dikirim via WhatsApp! 📱💕','#16a34a');
+}
+
+// Reset tidak mau on resize
+window.addEventListener('resize',function(){
+  var b=document.getElementById('btnTidak');
+  if(b.style.position==='fixed'){ b.style.position=''; b.style.left=''; b.style.top=''; b.style.zIndex=''; b.style.transform=''; tidakN=0; }
+});
+</script>
+
+</body>
+</html>
